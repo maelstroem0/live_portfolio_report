@@ -200,7 +200,7 @@ class MultiAccountParser:
             if line.startswith('Account Summary,Data,'):
                 parts = self._parse_csv_line(line)
                 if len(parts) >= 9 and parts[2] != 'Total':
-                    # USD,UYYYYYYYY,Strategy B,Account Holder,30590.43,29174.26,-0.05%
+                    # USD,UYYYYYYYY,Strategy B,Account Holder,XXXXX.XX,XXXXX.XX,X.XX%
                     account_id = parts[3]
                     alias = parts[4]
                     name = parts[5]
@@ -604,7 +604,7 @@ class MultiAccountParser:
                     close_date = None
                     date_str = data.get('date_time', '') or data.get('symbol', '')  # Sometimes in wrong field
                     # ClosedLot format differs - date in field 6, qty in field 8
-                    # ClosedLot,Stocks,USD,CHRW,2026-01-06,,0.0237,167.146962025,,,,3.961383,-0.033916,,ST
+                    # ClosedLot,Stocks,USD,MSFT,2026-01-06,,QTY,COST_PRICE,,,,COST_BASIS,REALIZED_PNL,,ST
                     # Use raw parts instead of data dict
                     if len(parts) >= 15:
                         try:
@@ -766,7 +766,7 @@ class MultiAccountParser:
                 if category in ('Total', 'Starting Dividend Accruals in USD', 'Ending Dividend Accruals in USD'):
                     continue
 
-                # Format: Data,Stocks,USD,GGAL,2026-01-05,2025-12-29,2026-01-05,33,0,0,0.142253,-4.69,-4.69,Re
+                # Format: Data,Stocks,USD,GOOG,2026-01-05,2025-12-29,2026-01-05,QTY,TAX,FEE,RATE,GROSS,NET,Re
                 if len(parts) >= 14:
                     # Parse dates
                     pay_date = None

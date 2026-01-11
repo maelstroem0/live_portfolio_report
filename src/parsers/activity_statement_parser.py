@@ -34,7 +34,7 @@ class ActivityStatementParser:
     Format: Each row starts with section name, then Header/Data indicator.
     Example:
         Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,...
-        Trades,Data,Order,Stocks,USD,AL,"2026-01-02, 09:30:00",-61,64.25,...
+        Trades,Data,Order,Stocks,USD,AAPL,"2026-01-02, 09:30:00",QTY,PRICE,...
     """
 
     def __init__(self, csv_path: Path):
@@ -396,7 +396,7 @@ class ActivityStatementParser:
 
             row_dict = dict(zip(header, row))
 
-            # Extract symbol from description: "ALB(US0126531013) Cash Dividend..."
+            # Extract symbol from description: "XYZ(US0000000000) Cash Dividend..."
             description = row_dict.get('Description', '')
             symbol_match = re.match(r'^(\w+)\(', description)
             symbol = symbol_match.group(1) if symbol_match else ''
