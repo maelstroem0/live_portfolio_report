@@ -1,0 +1,1060 @@
+/*
+ * APEX Fund - Institutional Investor Report
+ * Aesthetic: Refined minimalism with Swiss typography influence
+ * Inspired by: Bridgewater, Two Sigma, Renaissance quarterly reports
+ */
+
+/* Google Fonts - IBM Plex & Playfair Display */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+/* ============================================================================
+   PAGE SETUP & PRINT
+   ============================================================================ */
+@page {
+    size: A4;
+    margin: 20mm 18mm 25mm 18mm;
+
+    @bottom-center {
+        content: counter(page);
+        font-family: "IBM Plex Mono", "SF Mono", monospace;
+        font-size: 8pt;
+        color: #64748b;
+    }
+
+    @bottom-right {
+        content: "Confidential";
+        font-family: "IBM Plex Sans", -apple-system, sans-serif;
+        font-size: 7pt;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 1pt;
+    }
+}
+
+/* Cover page - no header/footer */
+@page :first {
+    margin: 0;
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+}
+
+@media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ============================================================================
+   TYPOGRAPHY FOUNDATION
+   ============================================================================ */
+:root {
+    /* Color palette - sophisticated navy/slate */
+    --color-primary: #0f172a;      /* Near black navy */
+    --color-secondary: #1e293b;    /* Dark slate */
+    --color-accent: #3b82f6;       /* Electric blue accent */
+    --color-accent-warm: #f59e0b;  /* Amber for warnings */
+    --color-positive: #10b981;     /* Emerald green */
+    --color-negative: #ef4444;     /* Red */
+    --color-muted: #64748b;        /* Slate gray */
+    --color-light: #f1f5f9;        /* Light gray bg */
+    --color-border: #e2e8f0;       /* Border color */
+
+    /* Typography scale */
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", "SF Mono", Monaco, monospace;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 9.5pt;
+    line-height: 1.6;
+    color: var(--color-primary);
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* ============================================================================
+   COVER PAGE
+   ============================================================================ */
+.cover-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60mm 30mm 40mm 30mm;
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    color: white;
+    page-break-after: always;
+}
+
+.cover-logo {
+    font-family: var(--font-display);
+    font-size: 14pt;
+    font-weight: 400;
+    letter-spacing: 4pt;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 30mm;
+}
+
+.cover-year {
+    font-family: var(--font-display);
+    font-size: 120pt;
+    font-weight: 700;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: -4pt;
+    margin-bottom: 20mm;
+}
+
+.cover-title {
+    font-family: var(--font-display);
+    font-size: 36pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 16pt 0;
+    letter-spacing: -0.5pt;
+}
+
+.cover-period {
+    font-family: var(--font-mono);
+    font-size: 11pt;
+    color: var(--color-accent);
+    margin-top: 16pt;
+    padding-top: 16pt;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 9pt;
+    color: rgba(255,255,255,0.5);
+}
+
+.cover-footer .date {
+    font-family: var(--font-mono);
+}
+
+/* Section Divider Page - matches cover page style */
+.section-divider {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60mm 30mm;
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    color: white;
+    page-break-after: always;
+    page-break-before: always;
+}
+
+.divider-content {
+    text-align: left;
+}
+
+.divider-title {
+    font-family: var(--font-display);
+    font-size: 42pt;
+    font-weight: 700;
+    letter-spacing: -1pt;
+    margin-bottom: 16pt;
+}
+
+.divider-subtitle {
+    font-family: var(--font-mono);
+    font-size: 11pt;
+    font-weight: 400;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 2pt;
+}
+
+/* ============================================================================
+   HEADLINES & SECTIONS
+   ============================================================================ */
+h1 {
+    font-family: var(--font-display);
+    font-size: 24pt;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 6pt 0;
+    letter-spacing: -0.5pt;
+}
+
+h2 {
+    font-family: var(--font-body);
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin: 12pt 0 6pt 0;
+    padding-bottom: 3pt;
+    border-bottom: 2px solid var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 1pt;
+    page-break-after: avoid;
+}
+
+h3 {
+    font-family: var(--font-body);
+    font-size: 9pt;
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin: 8pt 0 4pt 0;
+    page-break-after: avoid;
+}
+
+h4 {
+    font-family: var(--font-body);
+    font-size: 8pt;
+    font-weight: 600;
+    color: var(--color-muted);
+    margin: 6pt 0 3pt 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+}
+
+/* Section intro text */
+.section-intro {
+    font-size: 10pt;
+    color: var(--color-muted);
+    font-style: italic;
+    margin-bottom: 16pt;
+}
+
+/* ============================================================================
+   KPI CARDS - Hero Metrics Display
+   ============================================================================ */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8pt;
+    margin: 12pt 0;
+    page-break-inside: avoid;
+}
+
+.kpi-card {
+    background: var(--color-light);
+    padding: 10pt 10pt;
+    border-radius: 3pt;
+    border-left: 2pt solid var(--color-accent);
+}
+
+.kpi-card.negative {
+    border-left-color: var(--color-negative);
+}
+
+.kpi-card.positive {
+    border-left-color: var(--color-positive);
+}
+
+.kpi-label {
+    font-family: var(--font-body);
+    font-size: 7.5pt;
+    font-weight: 500;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8pt;
+    margin-bottom: 4pt;
+}
+
+.kpi-value {
+    font-family: var(--font-mono);
+    font-size: 18pt;
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1.2;
+}
+
+.kpi-value.negative { color: var(--color-negative); }
+.kpi-value.positive { color: var(--color-positive); }
+
+.kpi-delta {
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: var(--color-muted);
+    margin-top: 4pt;
+}
+
+/* ============================================================================
+   TABLES - Clean Data Display
+   ============================================================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14pt 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+}
+
+thead {
+    background: var(--color-primary);
+}
+
+th {
+    font-family: var(--font-body);
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+    padding: 10pt 8pt;
+    text-align: left;
+    border: none;
+}
+
+th:last-child,
+td:last-child {
+    text-align: right;
+}
+
+td {
+    padding: 9pt 8pt;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+    font-family: var(--font-body);
+}
+
+/* Numeric cells */
+td.num {
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+}
+
+/* P/L color coding */
+td.num.positive {
+    color: var(--color-positive);
+    font-weight: 500;
+}
+
+td.num.negative {
+    color: var(--color-negative);
+    font-weight: 500;
+}
+
+tr:nth-child(even) {
+    background-color: #fafbfc;
+}
+
+/* Highlight rows */
+tr.highlight {
+    background-color: #eff6ff !important;
+    font-weight: 600;
+}
+
+tr.total {
+    background-color: var(--color-primary) !important;
+    color: white;
+    font-weight: 600;
+}
+
+tr.total td {
+    border-bottom: none;
+}
+
+/* Compact tables */
+table.compact td,
+table.compact th {
+    padding: 6pt 8pt;
+}
+
+/* Extra compact positions table for dense holdings */
+table.positions-compact {
+    font-size: 7pt;
+    width: 100%;
+    table-layout: fixed;
+}
+
+table.positions-compact th {
+    padding: 3pt 3pt;
+    font-size: 6pt;
+    text-align: left;
+}
+
+table.positions-compact td {
+    padding: 2pt 3pt;
+    line-height: 1.15;
+}
+
+table.positions-compact .num {
+    font-size: 7pt;
+    text-align: right;
+}
+
+/* Fixed column widths for alignment */
+table.positions-compact td.row-num,
+table.positions-compact th:nth-child(1) {
+    width: 16pt;
+    text-align: right;
+    color: var(--color-muted);
+    font-size: 6.5pt;
+}
+
+table.positions-compact td.ticker-col,
+table.positions-compact th:nth-child(2) {
+    width: 50pt;
+    font-family: var(--font-mono);
+}
+
+table.positions-compact td.badge-col,
+table.positions-compact th:nth-child(3) {
+    width: 28pt;
+}
+
+table.positions-compact td.name-col,
+table.positions-compact th:nth-child(4) {
+    font-size: 6pt;
+    color: var(--color-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+table.positions-compact td.name-col.sub {
+    padding-left: 8pt;
+    font-style: italic;
+}
+
+table.positions-compact td.days-col,
+table.positions-compact th:nth-child(5) {
+    width: 28pt;
+    text-align: right;
+    color: var(--color-muted);
+}
+
+table.positions-compact th:nth-child(6),
+table.positions-compact th:nth-child(7),
+table.positions-compact th:nth-child(8) {
+    width: 36pt;
+    text-align: right;
+}
+
+table.positions-compact .asset-badge {
+    font-size: 5.5pt;
+    padding: 1pt 3pt;
+}
+
+table.positions-compact tr.sub-row {
+    background: #fafbfc;
+}
+
+table.positions-compact tr.sub-row td {
+    font-size: 6pt;
+}
+
+/* ============================================================================
+   STRATEGY SECTIONS - Compact layout
+   ============================================================================ */
+.strategy-section {
+    margin: 8pt 0;
+    padding: 10pt;
+    background: var(--color-light);
+    border-radius: 4pt;
+    page-break-inside: auto;
+}
+
+.strategy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8pt;
+    padding-bottom: 6pt;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.strategy-name {
+    font-family: var(--font-body);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+.strategy-type {
+    font-family: var(--font-mono);
+    font-size: 7pt;
+    color: white;
+    background: var(--color-secondary);
+    padding: 3pt 8pt;
+    border-radius: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+}
+
+.strategy-type.systematic { background: var(--color-accent); }
+.strategy-type.active { background: #8b5cf6; }
+
+.strategy-metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4pt;
+    margin-bottom: 8pt;
+}
+
+.strategy-metric {
+    text-align: center;
+}
+
+.strategy-metric-value {
+    font-family: var(--font-mono);
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.strategy-metric-label {
+    font-size: 6.5pt;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+}
+
+/* ============================================================================
+   POSITIONS - Grouped by Underlying
+   ============================================================================ */
+.positions-group {
+    margin: 12pt 0;
+    page-break-inside: avoid;
+}
+
+.positions-underlying {
+    font-family: var(--font-mono);
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--color-primary);
+    padding: 8pt 12pt;
+    background: var(--color-light);
+    border-left: 3pt solid var(--color-accent);
+    margin-bottom: 0;
+}
+
+.positions-contracts {
+    margin-left: 0;
+}
+
+.positions-contracts table {
+    margin-top: 0;
+}
+
+.positions-contracts th {
+    background: var(--color-secondary);
+    font-size: 7pt;
+}
+
+.position-option {
+    font-family: var(--font-mono);
+    font-size: 8pt;
+}
+
+.position-option .strike { color: var(--color-accent); }
+.position-option .expiry { color: var(--color-muted); }
+.position-option .type {
+    display: inline-block;
+    padding: 1pt 5pt;
+    border-radius: 3pt;
+    font-size: 7pt;
+    font-weight: 600;
+}
+.position-option .type.call { background: #dcfce7; color: #166534; }
+.position-option .type.put { background: #fee2e2; color: #991b1b; }
+
+/* Asset class badges */
+.asset-badge {
+    display: inline-block;
+    padding: 2pt 6pt;
+    border-radius: 3pt;
+    font-family: var(--font-mono);
+    font-size: 7pt;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.asset-badge.equity { background: #dbeafe; color: #1e40af; }
+.asset-badge.option { background: #fae8ff; color: #86198f; }
+.asset-badge.call { background: #dcfce7; color: #166534; }  /* Green for calls */
+.asset-badge.put { background: #fee2e2; color: #991b1b; }   /* Red for puts */
+.asset-badge.future { background: #fef3c7; color: #92400e; }
+.asset-badge.etf { background: #d1fae5; color: #065f46; }
+
+/* ============================================================================
+   CHARTS
+   ============================================================================ */
+.chart-container {
+    margin: 20pt 0;
+    page-break-inside: avoid;
+}
+
+.chart-container img {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 4pt;
+    border: 1px solid var(--color-border);
+}
+
+.chart-caption {
+    font-size: 8pt;
+    color: var(--color-muted);
+    text-align: center;
+    margin-top: 6pt;
+    font-style: italic;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16pt;
+    margin: 20pt 0;
+}
+
+/* ============================================================================
+   EXECUTIVE SUMMARY BOX
+   ============================================================================ */
+.executive-summary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    padding: 24pt;
+    border-radius: 6pt;
+    margin: 20pt 0;
+    page-break-inside: avoid;
+}
+
+.executive-summary h3 {
+    color: white;
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 1pt;
+    margin: 0 0 12pt 0;
+    opacity: 0.8;
+}
+
+.executive-summary p {
+    font-size: 10.5pt;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.executive-summary strong {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+/* ============================================================================
+   BLOCKQUOTES & CALLOUTS
+   ============================================================================ */
+blockquote {
+    margin: 16pt 0;
+    padding: 14pt 18pt;
+    background: var(--color-light);
+    border-left: 3pt solid var(--color-accent);
+    border-radius: 0 4pt 4pt 0;
+    font-size: 9pt;
+}
+
+blockquote p {
+    margin: 0;
+}
+
+blockquote.warning {
+    border-left-color: var(--color-accent-warm);
+    background: #fffbeb;
+}
+
+/* ============================================================================
+   LISTS
+   ============================================================================ */
+ul, ol {
+    margin: 10pt 0;
+    padding-left: 18pt;
+}
+
+li {
+    margin-bottom: 5pt;
+    line-height: 1.5;
+}
+
+/* Horizontal definition list for metrics */
+dl.metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20pt;
+    margin: 14pt 0;
+}
+
+dl.metrics-row dt {
+    font-size: 7.5pt;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+}
+
+dl.metrics-row dd {
+    font-family: var(--font-mono);
+    font-size: 11pt;
+    font-weight: 600;
+    margin: 2pt 0 0 0;
+}
+
+/* ============================================================================
+   TOP CONTRIBUTORS
+   ============================================================================ */
+.contributors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20pt;
+    margin: 16pt 0;
+}
+
+.contributors-column h4 {
+    margin-top: 0;
+    padding-bottom: 6pt;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contributors-column.winners h4 { color: var(--color-positive); }
+.contributors-column.losers h4 { color: var(--color-negative); }
+
+.contributor-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6pt 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contributor-item:last-child {
+    border-bottom: none;
+}
+
+.contributor-symbol {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 9pt;
+}
+
+.contributor-value {
+    font-family: var(--font-mono);
+    font-size: 9pt;
+}
+
+.contributor-value.positive { color: var(--color-positive); }
+.contributor-value.negative { color: var(--color-negative); }
+
+/* ============================================================================
+   MONTHLY RETURNS HEATMAP
+   ============================================================================ */
+table.monthly-returns {
+    font-size: 8pt;
+}
+
+table.monthly-returns th {
+    font-size: 7pt;
+    padding: 6pt 4pt;
+    text-align: center;
+}
+
+table.monthly-returns td {
+    text-align: center;
+    padding: 6pt 4pt;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+}
+
+table.monthly-returns td.positive {
+    background: #dcfce7;
+    color: #166534;
+}
+
+table.monthly-returns td.negative {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+table.monthly-returns td.strong-positive {
+    background: #86efac;
+    color: #14532d;
+    font-weight: 600;
+}
+
+table.monthly-returns td.strong-negative {
+    background: #fca5a5;
+    color: #7f1d1d;
+    font-weight: 600;
+}
+
+/* ============================================================================
+   RISK METRICS TABLE
+   ============================================================================ */
+table.risk-metrics td:first-child {
+    font-weight: 500;
+}
+
+table.risk-metrics td:nth-child(2) {
+    font-family: var(--font-mono);
+    font-weight: 600;
+}
+
+table.risk-metrics td:last-child {
+    color: var(--color-muted);
+    font-size: 8pt;
+    text-align: left;
+    padding-left: 16pt;
+}
+
+/* ============================================================================
+   FOOTER & DISCLAIMER
+   ============================================================================ */
+/* Note - explanatory text for sections */
+.note {
+    font-size: 8pt;
+    color: var(--color-muted);
+    font-style: italic;
+    margin-bottom: 10pt;
+    line-height: 1.4;
+}
+
+.disclaimer {
+    margin-top: 30pt;
+    padding-top: 14pt;
+    border-top: 1px solid var(--color-border);
+    font-size: 7pt;
+    color: var(--color-muted);
+    line-height: 1.5;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 24pt 0;
+}
+
+/* Thematic break - stronger */
+hr.section-break {
+    border-top: 2px solid var(--color-primary);
+    margin: 32pt 0;
+}
+
+/* ============================================================================
+   PAGE BREAK CONTROLS
+   ============================================================================ */
+.page-break {
+    page-break-after: always;
+}
+
+.page-break-before {
+    page-break-before: always;
+}
+
+.no-break {
+    page-break-inside: avoid;
+}
+
+/* Keep headers with following content */
+h2, h3, h4 {
+    page-break-after: avoid;
+}
+
+/* Allow page breaks inside large sections - prevents empty pages */
+.strategy-section {
+    page-break-inside: auto;
+}
+
+/* Only protect small compact tables from breaking */
+table.compact, .kpi-grid, blockquote {
+    page-break-inside: avoid;
+}
+
+/* Large tables can break across pages */
+table {
+    page-break-inside: auto;
+}
+
+table.positions-compact {
+    page-break-inside: auto;
+}
+
+/* Charts grid - 2x2 layout for single page */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+    page-break-inside: auto;
+}
+
+.charts-grid .chart-container {
+    margin: 0;
+    page-break-inside: avoid;
+}
+
+.charts-grid .chart-container img {
+    max-height: 180pt;
+    object-fit: contain;
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.text-muted { color: var(--color-muted); }
+.text-small { font-size: 8pt; }
+.font-mono { font-family: var(--font-mono); }
+.font-bold { font-weight: 600; }
+
+/* ============================================================================
+   SECTOR ALLOCATION BARS (Milestone B)
+   ============================================================================ */
+.sector-bars {
+    margin: 12pt 0;
+}
+
+.sector-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6pt;
+    font-size: 9pt;
+}
+
+.sector-name {
+    width: 100pt;
+    color: var(--color-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sector-bar {
+    height: 8pt;
+    background: linear-gradient(90deg, var(--color-accent) 0%, #3b82f6 100%);
+    border-radius: 2pt;
+    margin: 0 8pt;
+    min-width: 4pt;
+}
+
+.sector-pct {
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: var(--color-muted);
+    width: 40pt;
+    text-align: right;
+}
+
+/* ============================================================================
+   CONFIDENCE BADGE (Milestone C)
+   ============================================================================ */
+.confidence-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8pt;
+    padding: 6pt 12pt;
+    border-radius: 4pt;
+    font-size: 8pt;
+    margin: 8pt 0;
+}
+
+.confidence-badge .confidence-level {
+    font-weight: 700;
+    font-family: var(--font-mono);
+    letter-spacing: 0.5pt;
+}
+
+.confidence-badge .confidence-desc {
+    color: inherit;
+    opacity: 0.8;
+}
+
+.confidence-high {
+    background: #dcfce7;
+    color: #166534;
+    border: 1pt solid #86efac;
+}
+
+.confidence-medium {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1pt solid #fcd34d;
+}
+
+.confidence-low {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1pt solid #fca5a5;
+}
+
+/* ============================================================================
+   RISK DASHBOARD (Milestone C)
+   ============================================================================ */
+.risk-dashboard {
+    background: var(--color-light);
+    padding: 12pt;
+    border-radius: 4pt;
+    margin: 12pt 0;
+}
+
+.risk-dashboard h4 {
+    margin-top: 12pt;
+}
+
+.risk-dashboard h4:first-child {
+    margin-top: 0;
+}
+
+.greeks-table td.desc {
+    font-size: 7pt;
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+.stress-tests {
+    width: 100%;
+}
+
+.stress-tests th {
+    background: var(--color-secondary);
+    color: white;
+    font-size: 8pt;
+    padding: 4pt 8pt;
+    text-align: left;
+}
+
+.stress-tests td {
+    padding: 4pt 8pt;
+    border-bottom: 1pt solid var(--color-border);
+}
+
+
+/* ============================================================================
+   PERIOD ACTIVITY (Weekly Activity Section)
+   ============================================================================ */
+.activity-columns {
+    display: flex;
+    gap: 20pt;
+    margin: 8pt 0;
+}
+
+.activity-col {
+    flex: 1;
+    font-size: 8pt;
+    line-height: 1.5;
+}
+
+.activity-col strong {
+    display: block;
+    margin-bottom: 4pt;
+    font-size: 9pt;
+    color: var(--color-secondary);
+}
+
+.rebalance-line {
+    font-size: 8pt;
+    color: var(--color-muted);
+    margin-top: 6pt;
+    line-height: 1.4;
+}
+
+.rebalance-line em {
+    font-style: normal;
+    color: var(--color-secondary);
+}

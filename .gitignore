@@ -1,0 +1,46 @@
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Data files (contain personal financial data)
+data/daily/*.csv
+data/benchmarks/*.csv
+data/enrichment/*.json
+
+# Generated reports
+reports/**/*.pdf
+reports/**/*.html
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# Temp files
+*.tmp
+*.temp
