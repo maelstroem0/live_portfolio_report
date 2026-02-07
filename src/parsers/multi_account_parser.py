@@ -366,11 +366,22 @@ class MultiAccountParser:
 
                 data = dict(zip(header, parts[2:]))
 
+                # For options, IBKR uses underlying as symbol, full name in description
+                # e.g. Symbol=EWG, Description="EWG 17APR26 43 C"
+                asset_class = data.get('asset_class', '')
+                symbol = data.get('symbol', '')
+                description = data.get('description', '')
+
+                # Use description as symbol for options (has full strike/expiry info)
+                if 'OPTION' in asset_class.upper() and description:
+                    symbol = description
+
                 # Extract key fields
                 position = {
-                    'asset_class': data.get('asset_class', ''),
-                    'symbol': data.get('symbol', ''),
-                    'description': data.get('description', ''),
+                    'asset_class': asset_class,
+                    'symbol': symbol,
+                    'description': description,
+                    'underlying': data.get('symbol', ''),  # Original underlying
                     'prior_quantity': self._to_decimal(data.get('prior_quantity', '')),
                     'quantity': self._to_decimal(data.get('quantity', '')),
                     'prior_price': self._to_decimal(data.get('prior_price', '')),
